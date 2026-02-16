@@ -1,0 +1,18 @@
+# Dependências (nunca enviar para o Git)
+node_modules/
+
+# Build de produção (arquivos compilados .js)
+dist/
+build/
+
+# Variáveis de ambiente (senhas e chaves de API)
+.env
+.env.local
+
+# Logs e arquivos de sistema
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
