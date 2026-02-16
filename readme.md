@@ -1,6 +1,6 @@
 # **📧 Email Analytics API**
 
-API inteligente para monitoramento, classificação e análise de tráfego de e-mails em tempo real. Compatível com Gmail, Outlook e servidores IMAP personalizados.
+API inteligente para monitoramento, classificação e análise de tráfego de e-mails em tempo real. Compatível com Gmail, Outlook e servidores IMAP personalizados. Agora com suporte a persistência de dados via **Supabase**.
 
 ## **⚡ Funcionalidades**
 
@@ -8,7 +8,7 @@ API inteligente para monitoramento, classificação e análise de tráfego de e-
 * **Classificação Inteligente**: Categoriza automaticamente (Financeiro, Suporte, Vendas, RH, etc.) baseada em palavras-chave.  
 * **Histórico Progressivo**: Carrega dados dos últimos 12 meses sem travar o servidor.  
 * **Multi-Provedor**: Detecta e configura automaticamente Gmail e Outlook.  
-* **Monitoramento de Enviados**: Contabiliza também o que você envia, não apenas o que recebe.
+* **Banco de Dados em Nuvem**: Armazena estatísticas agregadas no Supabase (apenas números, garantindo privacidade).
 
 ## **🚀 Como instalar e usar**
 
@@ -27,13 +27,26 @@ npm install
 
 Crie um arquivo .env na raiz do projeto (use o .env.example como base).
 
-**Exemplo para Gmail:**
+**Exemplo de configuração:**
 
+\# Configurações de E-mail  
 EMAIL\_USER=seu-email@gmail.com  
-\# Gere uma Senha de App em: \[https://myaccount.google.com/apppasswords\](https://myaccount.google.com/apppasswords)  
 EMAIL\_PASSWORD=sua-senha-de-app-sem-espacos
 
-### **4\. Rodando o Projeto**
+\# Configurações do Supabase (Banco de Dados)  
+SUPABASE\_URL=\[https://seusite.supabase.co\](https://seusite.supabase.co)  
+SUPABASE\_KEY=sua-chave-anon-publica
+
+### **4\. Configuração do Banco de Dados**
+
+Para que o histórico funcione, você precisa criar a tabela no seu Supabase.
+
+1. Crie um novo projeto no [Supabase](https://supabase.com).  
+2. Acesse o **SQL Editor** no menu lateral.  
+3. Copie o conteúdo do arquivo create\_table.sql (que está na raiz deste projeto).  
+4. Cole no editor e clique em **Run** para criar a tabela email\_analytics.
+
+### **5\. Rodando o Projeto**
 
 Você precisará de **dois terminais** abertos:
 
