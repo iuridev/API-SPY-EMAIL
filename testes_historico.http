@@ -1,0 +1,38 @@
+### 1. Inserir dados no MÊS ATUAL (ex: hoje)
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "atual@empresa.com",
+  "recipient": "cliente@email.com",
+  "subject": "Email de hoje",
+  "direction": "sent"
+}
+
+### 2. Inserir dados no MÊS PASSADO (Simulando uma data retroativa)
+# Nota: Altere a data abaixo para o mês passado se necessário
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "passado@empresa.com",
+  "recipient": "suporte@email.com",
+  "subject": "Email do mês passado",
+  "direction": "received",
+  "timestamp": "2024-01-15T10:00:00.000Z"
+}
+
+### 3. Inserir dados de 3 MESES ATRÁS
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "antigo@empresa.com",
+  "recipient": "vendas@email.com",
+  "subject": "Email antigo",
+  "direction": "sent",
+  "timestamp": "2023-11-20T14:30:00.000Z"
+}
+
+### 4. Consultar o Gráfico (Histórico de 12 meses)
+GET http://localhost:3000/api/stats/history

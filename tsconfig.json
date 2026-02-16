@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    /* Configuração Básica */
+    "target": "es2016",                                  /* Versão do JS gerado */
+    "module": "commonjs",                                /* O padrão do Node.js (resolve o seu erro) */
+    "esModuleInterop": true,                             /* A MÁGICA: Permite importar pacotes CommonJS (como Express) com 'import' */
+    "forceConsistentCasingInFileNames": true,            /* Garante consistência nos nomes de arquivo */
+    "strict": true,                                      /* Ativa verificação rigorosa de tipos */
+    "skipLibCheck": true,                                /* Pula verificação de tipos em bibliotecas (acelera o processo) */
+    "outDir": "./dist",                                  /* Pasta onde ficarão os arquivos compilados */
+    "rootDir": "./"                                      /* Raiz do projeto */
+  },
+  "include": ["app.ts"],                                 /* Arquivos a incluir */
+  "exclude": ["node_modules"]
+}

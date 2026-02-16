@@ -1,0 +1,56 @@
+### 1. Verificar se a API está online
+GET http://localhost:3000/
+
+### 2. Simular envio de e-mail (Financeiro)
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "financeiro@minhaempresa.com.br",
+  "recipient": "cliente@email.com",
+  "subject": "Sua Fatura de Fevereiro está disponível",
+  "bodySnippet": "Olá, segue em anexo o boleto para pagamento referente aos serviços...",
+  "direction": "sent"
+}
+
+### 3. Simular recebimento de e-mail (Suporte/Bug)
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "cliente_irritado@gmail.com",
+  "recipient": "suporte@minhaempresa.com.br",
+  "subject": "ERRO ao tentar fazer login",
+  "bodySnippet": "Não consigo acessar minha conta, aparece um bug na tela inicial.",
+  "direction": "received"
+}
+
+### 4. Simular recebimento de e-mail (Vendas/Orçamento)
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "novo_lead@empresa.com",
+  "recipient": "vendas@minhaempresa.com.br",
+  "subject": "Pedido de orçamento para projeto",
+  "bodySnippet": "Gostaria de saber quanto custa para desenvolver um app...",
+  "direction": "received"
+}
+
+### 5. Simular outro envio (Financeiro - Nota Fiscal)
+POST http://localhost:3000/api/track
+Content-Type: application/json
+
+{
+  "sender": "financeiro@minhaempresa.com.br",
+  "recipient": "outro_cliente@email.com",
+  "subject": "Nota Fiscal Eletrônica - Serviço #123",
+  "bodySnippet": "Segue a NF referente ao serviço prestado.",
+  "direction": "sent"
+}
+
+### 6. Consultar Estatísticas Gerais (Enviados vs Recebidos)
+GET http://localhost:3000/api/stats/general
+
+### 7. Consultar Ranking de Assuntos e Top Remetentes
+GET http://localhost:3000/api/stats/ranking
